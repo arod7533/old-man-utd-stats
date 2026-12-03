@@ -36,3 +36,11 @@ No installation or build step is needed. Run `npm start` (Python 3 required), th
 `docs/model.js` computes stats, `docs/app.js` reads the public Sheet, and `docs/style.css` defines the responsive layout. `data/seed.json` archives the initial rows for tests; production reads the live Sheet, not that file.
 
 Initial scores and scorer records came from the team chat. Dates and the season label Fall 2026 were verified against the linked league page on November 12, 2026. Recorded games: October 21 (3–0), October 28 (6–1), November 4 (6–2), November 11 (2–2).
+
+## League standings and future updates
+
+The league table below the team summary uses official rankings, points and team totals from the league website. Each deployment fetches a fresh snapshot and displays its checked date. It follows the same season selector. Standings are not recalculated from our team-only Google Sheet.
+
+Every push to Development runs the `Refresh standings and deploy` GitHub Actions workflow. After a data-only Google Sheet update, run that workflow manually on Development too: `gh workflow run pages.yml --ref Development`. Wait for successful deployment and verify the site. This is required for every future data change; see AGENTS.md. A failed standings fetch prevents publishing an apparently fresh but stale league table.
+
+December 3 update: added the December 2 Walking Reds 1–1 result, with Javier credited for the goal per the team owner. The league page confirms the score and date.
